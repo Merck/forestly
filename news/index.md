@@ -26,6 +26,12 @@
   [`ae_forestly()`](https://merck.github.io/forestly/reference/ae_forestly.md)
   argument `dowload_button` to `download_button`
   ([\#173](https://github.com/Merck/forestly/issues/173)).
+- Deprecate the `display_diff_toggle` argument of
+  [`ae_forestly()`](https://merck.github.io/forestly/reference/ae_forestly.md):
+  the numeric risk-difference columns are always offered in the
+  “Show/Hide columns” menu. With `display_soc_toggle = FALSE`, the SOC
+  column is now left out of the table entirely, and the “Show/Hide
+  columns” menu is always shown.
 - Add a treatment-group picker to the drill-down: a checklist in the
   table’s control bar chooses which arm(s) appear in each expanded AE
   listing, filtering the detail client-side (built on `lt`’s `LT.ui`

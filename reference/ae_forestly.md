@@ -8,7 +8,7 @@ Display interactive forest plot
 ae_forestly(
   outdata,
   display_soc_toggle = TRUE,
-  display_diff_toggle = FALSE,
+  display_diff_toggle = NULL,
   filter = c("prop", "n"),
   filter_label = NULL,
   filter_range = NULL,
@@ -28,11 +28,18 @@ ae_forestly(
 
 - display_soc_toggle:
 
-  A boolean value to display SOC toggle button.
+  Whether to include the SOC column in the table. If `TRUE`, it is
+  offered in the "Show/Hide columns" menu (hidden by default); if
+  `FALSE`, it is left out of the table entirely. Including it makes the
+  saved HTML file slightly larger, which only matters for very large
+  data sets.
 
 - display_diff_toggle:
 
-  A boolean value to display risk difference toggle button.
+  Deprecated and ignored. The numeric risk-difference columns are always
+  in the table and, unless `"diff"` is in the `display` argument of
+  [`format_ae_forestly()`](https://merck.github.io/forestly/reference/format_ae_forestly.md),
+  offered in the "Show/Hide columns" menu (hidden by default).
 
 - filter:
 
@@ -66,10 +73,10 @@ ae_forestly(
 - width:
 
   Table container width, a number (interpreted as pixels) or any CSS
-  width value. If `NULL` (default), the table takes its natural width; a
-  value fixes the container width. Either way the width is capped at the
-  viewport, and a wider table scrolls inside rather than widening the
-  page.
+  width value. If `NULL` (default), the container fills its parent; a
+  value fixes the container width. A wider table scrolls inside rather
+  than widening the page, and the container can be resized by dragging
+  its corner.
 
 ## Value
 
