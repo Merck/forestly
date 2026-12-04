@@ -6,6 +6,36 @@ test_that("ae_forestly(): default setting can be executed without error", {
   expect_true(grepl("Incidence (%) in One or More Treatment Groups", html_text, fixed = TRUE))
 })
 
+test_that("ae_forestly(): lt initially sorts by the first hidden risk-difference column", {
+  for (reference in c(1, 3)) {
+    outdata <- meta_ae_test() |>
+      prepare_ae_forestly(
+        population = "apat",
+        observation = "wk12",
+        parameter = "any;rel;ser",
+        reference_group = reference
+      ) |>
+      format_ae_forestly(display = c("n", "prop", "fig_prop", "fig_diff"))
+
+    html_text <- as.character(ae_forestly(outdata))
+    initial_sort <- sprintf('"interactive":{"sort":["-%s"]', outdata$diff_name[1])
+
+    expect_true(grepl(initial_sort, html_text, fixed = TRUE))
+  }
+})
+
+test_that("ae_forestly(): no initial sort without a risk-difference comparison", {
+  outdata <- test_format_ae_forestly()
+  for (metric in c("diff", "ci_lower", "ci_upper")) {
+    outdata[[metric]] <- outdata[[metric]][, FALSE, drop = FALSE]
+  }
+  outdata <- format_ae_forestly(outdata)
+
+  html_text <- as.character(ae_forestly(outdata))
+
+  expect_true(grepl('"interactive":{"sort":true', html_text, fixed = TRUE))
+})
+
 test_that("ae_forestly(): test filter option", {
   outdata <- test_ae_forestly()
   html <- outdata |> ae_forestly(filter = c("n"))
