@@ -57,6 +57,15 @@ An AE forest plot saved as a \code{shiny.tag.list} object.
 \description{
 Display interactive forest plot
 }
+\section{Sorting}{
+
+Rows initially sort by descending, unrounded risk difference for the first
+treatment comparison, even when its numeric column is hidden. Sorting is
+performed by \code{lt} in the browser: ties retain their input order, and missing
+estimates appear last. Without a risk-difference comparison, the input order
+is retained. Click column headers to change the sort order.
+}
+
 \section{Searching and filtering}{
 
 The interactive table has a search box for each column (and, in the
