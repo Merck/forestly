@@ -4,6 +4,10 @@
 
 ### Improvements
 
+- Start AE forest tables sorted by descending, unrounded risk difference
+  for the first treatment comparison using `lt`’s native sorting; tied
+  rows keep their input order and missing estimates appear last
+  ([\#188](https://github.com/Merck/forestly/issues/188)).
 - Rebuild the entire
   [`ae_forestly()`](https://merck.github.io/forestly/reference/ae_forestly.md)
   widget on the `lt` package (yihui/lt), replacing `reactable`,

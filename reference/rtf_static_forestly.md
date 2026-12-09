@@ -176,7 +176,7 @@ outdata |> rtf_static_forestly(
   path_outdata = tempfile(fileext = ".Rdata"),
   path_outtable =  tempfile(fileext = ".rtf")
 )
-#> The outdata is saved in /tmp/Rtmpe1u25G/file1b986e36eb1b.Rdata
-#> The output is saved in /tmp/Rtmpe1u25G/file1b985012c2bc.rtf
+#> The outdata is saved in /tmp/Rtmptp7L8a/file1d9e760781e2.Rdata
+#> The output is saved in /tmp/Rtmptp7L8a/file1d9e44d3f23d.rtf
 # }
 ```

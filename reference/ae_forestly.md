@@ -82,6 +82,15 @@ ae_forestly(
 
 An AE forest plot saved as a `shiny.tag.list` object.
 
+## Sorting
+
+Rows initially sort by descending, unrounded risk difference for the
+first treatment comparison, even when its numeric column is hidden.
+Sorting is performed by `lt` in the browser: ties retain their input
+order, and missing estimates appear last. Without a risk-difference
+comparison, the input order is retained. Click column headers to change
+the sort order.
+
 ## Searching and filtering
 
 The interactive table has a search box for each column (and, in the
