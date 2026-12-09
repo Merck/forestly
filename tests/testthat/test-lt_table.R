@@ -37,6 +37,18 @@ test_that("format_lt_forestly(): diff columns are offered in the show/hide menu"
   expect_true(all(out$diff_name %in% built$hide_menu))
 })
 
+test_that("format_lt_forestly(): risk differences reach lt unrounded and in input order", {
+  out <- test_format_ae_forestly()
+  out$diff[[1]][1:9] <- c(3, 10, 0, -5, 2.01, 2.04, 3, NA_real_, NaN)
+  formatted <- format_ae_forestly(out, digits = 1)
+
+  spec <- lt::lt_spec(format_lt_forestly(formatted)$x)
+
+  expect_identical(spec$data[[formatted$diff_name[1]]], out$diff[[1]])
+  expect_identical(spec$data$name, out$name)
+  expect_identical(spec$data$parameter, as.character(out$parameter_order))
+})
+
 test_that("ae_forestly(): figures appear only when listed in `display`", {
   m <- meta_ae_test() |>
     prepare_ae_forestly(population = "apat", observation = "wk12", parameter = "any;rel;ser")

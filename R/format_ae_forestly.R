@@ -218,14 +218,15 @@ format_ae_forestly <- function(
   prop_grp <- outdata$prop[, 1:n_group]
   n_grp <- outdata$n[, 1:n_group]
 
-  # Define table data
+  # Keep risk differences unrounded for lt's numeric sorting; lt_format() handles
+  # their displayed precision.
   tbl <- data.frame(
     parameter = outdata$parameter_order,
     name = outdata$name,
     soc_name = outdata$soc_name,
     outdata$n[, 1:m_group],
     round(outdata$prop[, 1:m_group], digits = digits),
-    round(outdata$diff, digits = digits),
+    outdata$diff,
     round(outdata$ci_lower, digits = digits),
     round(outdata$ci_upper, digits = digits),
     hide_prop = round(row_max_finite(prop_grp, 0), digits + 2),
