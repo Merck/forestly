@@ -3,7 +3,7 @@ title: "Generate Interactive AE Forest Plots with Drill Down to AE Listing"
 authors: "Yujie Zhao"
 output:
   rmarkdown::html_document:
-    self_contained: no
+    self_contained: yes
     number_sections: yes
     code_folding: hide
 vignette: |

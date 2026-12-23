@@ -3,7 +3,7 @@ title: "Customizing Plot Limits for AE Proportions and Differences"
 authors: "Yujie Zhao"
 output:
   rmarkdown::html_document:
-    self_contained: no
+    self_contained: yes
     number_sections: yes
     code_folding: hide
 vignette: |
